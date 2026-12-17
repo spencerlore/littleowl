@@ -4,7 +4,7 @@ Data checks as plain SQL. A check is a query that should return no rows. Any row
 return is a problem, and littleowl shows you the first few. All the checks for a database
 live in one TOML file next to it.
 
-The little owl is Athena's owl. It sits and watches.
+A little owl sits and watches. This one watches a database.
 
 ## Use it
 
