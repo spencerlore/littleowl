@@ -7,9 +7,9 @@ import unittest
 from datetime import datetime
 from pathlib import Path
 
-from littleowl.__main__ import main
-from littleowl.checks import Check, ConfigError, compile_sql, load
-from littleowl.runner import connect, run
+from sql_data_checks.__main__ import main
+from sql_data_checks.checks import Check, ConfigError, compile_sql, load
+from sql_data_checks.runner import connect, run
 
 SHOP = """
 create table customers (id integer primary key, name text);

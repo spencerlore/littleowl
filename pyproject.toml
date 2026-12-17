@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "littleowl"
+name = "sql-data-checks"
 version = "0.1.0"
 description = "Data checks as plain SQL: a check is a query that should return no rows."
 readme = "README.md"
@@ -16,7 +16,7 @@ dependencies = []
 duckdb = ["duckdb"]
 
 [project.scripts]
-littleowl = "littleowl.__main__:main"
+sql-data-checks = "sql_data_checks.__main__:main"
 
 [tool.setuptools]
-packages = ["littleowl"]
+packages = ["sql_data_checks"]

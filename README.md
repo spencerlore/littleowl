@@ -1,10 +1,8 @@
-# littleowl
+# sql-data-checks
 
 Data checks as plain SQL. A check is a query that should return no rows. Any row it does
-return is a problem, and littleowl shows you the first few. All the checks for a database
+return is a problem, and sql-data-checks shows you the first few. All the checks for a database
 live in one TOML file next to it.
-
-A little owl sits and watches. This one watches a database.
 
 ## Use it
 
@@ -14,7 +12,7 @@ Needs Python 3.11 or newer and nothing else. From a copy of this repo:
 pip install .
 ```
 
-Or skip the install and run it from the repo folder as `python -m littleowl`.
+Or skip the install and run it from the repo folder as `python -m sql_data_checks`.
 
 Write a checks file:
 
@@ -43,14 +41,14 @@ severity = "warn"
 Then run it:
 
 ```
-littleowl run checks.toml
+sql-data-checks run checks.toml
 ```
 
 There is a small shop database with a few faults planted in it under `examples/`:
 
 ```
 $ python examples/make_shop.py
-$ littleowl run examples/checks.toml --now 2026-03-09T09:00:00
+$ sql-data-checks run examples/checks.toml --now 2026-03-09T09:00:00
 ok    there are orders                      0 rows    0.3 ms
 FAIL  order ids are unique                   1 row    0.1 ms
       id   times
@@ -91,7 +89,7 @@ Options for `run`:
 ## The shorthands
 
 Most checks are the same few questions, so there are shorthands for them. Each one is turned
-into a query, and `littleowl show checks.toml` prints that query so nothing is hidden.
+into a query, and `sql-data-checks show checks.toml` prints that query so nothing is hidden.
 
 | Shorthand | Passes when |
 | --- | --- |
@@ -105,7 +103,7 @@ into a query, and `littleowl show checks.toml` prints that query so nothing is h
 
 ## How it works
 
-Each check becomes one query. littleowl runs it, keeps the first few rows to show you and
+Each check becomes one query. sql-data-checks runs it, keeps the first few rows to show you and
 counts the rest without holding on to them.
 
 Shorthand values get pasted into SQL, so they have to be plain `table.column` names (letters,

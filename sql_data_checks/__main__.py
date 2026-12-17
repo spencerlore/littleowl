@@ -66,7 +66,7 @@ def setup(args):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(prog="littleowl", description="Data checks as plain SQL.")
+    parser = argparse.ArgumentParser(prog="sql-data-checks", description="Data checks as plain SQL.")
     parser.add_argument("--version", action="version", version=__version__)
     sub = parser.add_subparsers(dest="command", required=True)
     for name, text in (("run", "run the checks"), ("show", "print the SQL each check runs")):
@@ -89,7 +89,7 @@ def main(argv=None):
             return 0
         results = run(db, checks, args.sample, args.now)
     except ConfigError as e:
-        print(f"littleowl: {e}", file=sys.stderr)
+        print(f"sql-data-checks: {e}", file=sys.stderr)
         return 2
 
     failed = any(r.status == "fail" for r in results)

@@ -1,6 +1,6 @@
 # Builds examples/shop.db: a tiny shop with a few things wrong with it on purpose.
 #   python examples/make_shop.py
-#   python -m littleowl run examples/checks.toml
+#   python -m sql_data_checks run examples/checks.toml
 import sqlite3
 from pathlib import Path
 
