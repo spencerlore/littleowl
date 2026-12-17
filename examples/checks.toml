@@ -1,0 +1,40 @@
+database = "shop.db"
+
+[[check]]
+name = "there are orders"
+rows = { table = "orders", min = 1 }
+
+[[check]]
+name = "order ids are unique"
+unique = "orders.id"
+
+[[check]]
+name = "orders have a customer"
+not_null = "orders.customer_id"
+
+[[check]]
+name = "orders point at a real customer"
+references = { from = "orders.customer_id", to = "customers.id" }
+
+[[check]]
+name = "order lines point at a real order"
+references = { from = "order_lines.order_id", to = "orders.id" }
+
+[[check]]
+name = "totals match their lines"
+sql = """
+select o.id, o.total, sum(l.quantity * l.price) as lines_total
+from orders o join order_lines l on l.order_id = o.id
+group by o.id, o.total
+having abs(o.total - sum(l.quantity * l.price)) > 0.005
+"""
+
+[[check]]
+name = "one customer per email"
+unique = "customers.email"
+severity = "warn"
+
+[[check]]
+name = "orders are recent"
+fresh = { column = "orders.placed_on", within = "2 days" }
+severity = "warn"
